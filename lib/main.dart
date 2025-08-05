@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'screens/main_screen.dart';
-import 'config/app_config.dart';
 
 void main() {
   runApp(const MyApp());
@@ -12,9 +11,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: AppConfig.appName,
+      title: 'QR Code Mahasiswa',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(AppConfig.primaryColor)),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
         useMaterial3: true,
       ),
       home: const MainScreen(),

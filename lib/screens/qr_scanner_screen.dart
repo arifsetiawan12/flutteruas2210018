@@ -3,8 +3,6 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'dart:convert';
 import '../models/student.dart';
 import '../services/api_service.dart';
-import '../utils/permission_handler.dart';
-import '../utils/validators.dart';
 
 class QrScannerScreen extends StatefulWidget {
   final Function(int)? onTabChange;
@@ -33,11 +31,6 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
     });
 
     try {
-      // Validate QR data
-      if (!Validators.isValidQRData(qrData)) {
-        throw Exception('Format QR Code tidak valid');
-      }
-      
       // Parse QR data
       final Map<String, dynamic> studentData = json.decode(qrData);
       final student = Student.fromJson(studentData);

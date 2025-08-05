@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'dart:convert';
 import '../models/student.dart';
-import '../utils/validators.dart';
-import '../config/app_config.dart';
 
 class QrGeneratorScreen extends StatefulWidget {
   const QrGeneratorScreen({super.key});
@@ -68,7 +66,12 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen> {
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.person),
                     ),
-                                         validator: Validators.validateName,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Nama tidak boleh kosong';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
@@ -78,7 +81,12 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen> {
                       border: OutlineInputBorder(),
                       prefixIcon: Icon(Icons.badge),
                     ),
-                                         validator: Validators.validateNobp,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Nomor BP tidak boleh kosong';
+                      }
+                      return null;
+                    },
                   ),
                   const SizedBox(height: 24),
                   SizedBox(
@@ -117,12 +125,12 @@ class _QrGeneratorScreenState extends State<QrGeneratorScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                                         QrImageView(
-                       data: _qrData!,
-                       version: QrVersions.auto,
-                       size: AppConfig.qrCodeSize.toDouble(),
-                       backgroundColor: Colors.white,
-                     ),
+                    QrImageView(
+                      data: _qrData!,
+                      version: QrVersions.auto,
+                      size: 200.0,
+                      backgroundColor: Colors.white,
+                    ),
                     const SizedBox(height: 16),
                     Text(
                       'Nama: ${_namaController.text}',
